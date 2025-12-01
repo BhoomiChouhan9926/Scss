@@ -6,55 +6,73 @@
 
 html,
 body {
-  height: 100%;
-  width: 100%;
+  height: 100vh;
+  width: 100vw;
+  font-size: 2vw;
 }
 
 main {
   height: 100%;
   width: 100%;
-  background-color: white;
-  display: flex;
-  gap: 20px;
+  display: grid;
+  padding: 20px;
+  grid-template-columns: 40% 1fr 1fr 1fr;
+  grid-template-rows: 60% 40%;
+  gap: 10px;
+  grid-template-areas: "aside section section section" "aside div1 div2 div3";
 }
-main section {
-  height: 100%;
-  flex-grow: 1;
-  background-color: cadetblue;
+main aside {
+  background-color: aqua;
   border-radius: 20px;
+  grid-area: aside;
   background-size: cover;
   background-position: center;
+  background-image: url(https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Zmxvd2VyfGVufDB8fDB8fHww);
 }
-main section h1 {
-  flex-grow: 1;
-  font-size: larger;
-  font-weight: 600;
-  font-family: Arial, Helvetica, sans-serif;
-  color: white;
-  text-align: center;
-  padding-top: 20px;
+main section {
+  background-color: blueviolet;
+  border-radius: 20px;
+  grid-area: section;
+  background-size: cover;
+  background-position: center;
+  background-image: url(https://plus.unsplash.com/premium_photo-1676070096525-5d4718c4ffab?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI2fHx8ZW58MHx8fHx8);
+}
+main #div1 {
+  background-color: brown;
+  border-radius: 20px;
+  grid-area: div1;
+  background-size: cover;
+  background-position: center;
+  background-image: url(https://plus.unsplash.com/premium_photo-1676068243733-df1880c2aef8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+}
+main #div2 {
+  background-color: cadetblue;
+  border-radius: 20px;
+  grid-area: div2;
+  background-size: cover;
+  background-position: center;
+  background-image: url(https://plus.unsplash.com/premium_photo-1676068244022-b48de5936d2d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDY4fHx8ZW58MHx8fHx8);
+}
+main #div3 {
+  background-color: chocolate;
+  border-radius: 20px;
+  grid-area: div3;
+  background-size: cover;
+  background-position: center;
+  background-image: url(https://plus.unsplash.com/premium_photo-1676317554243-5fb1240de9e3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDc1fHx8ZW58MHx8fHx8);
+}
+main aside:hover {
+  rotate: 10deg;
 }
 main section:hover {
-  flex-grow: 2;
-  transition: all ease 0.7s;
+  rotate: 10deg;
 }
-main section:hover h1 {
-  font-size: 45px;
-  letter-spacing: 2px;
-  transform: translateY(10px);
+main #div1:hover {
+  rotate: 10deg;
 }
-main section:nth-child(1) {
-  background-image: url(https://i.pinimg.com/1200x/d8/8d/41/d88d4171b97b8eba2b1382a09deb7dc8.jpg);
+main #div2:hover {
+  rotate: 10deg;
 }
-main section:nth-child(2) {
-  background-image: url(https://i.pinimg.com/736x/52/cd/c9/52cdc990e3155e1a6e11979de0ec6fad.jpg);
-}
-main section:nth-child(3) {
-  background-image: url(https://i.pinimg.com/1200x/3d/51/8f/3d518ffed69e4b1f385dc2de2b8f7c8e.jpg);
-}
-main section:nth-child(4) {
-  background-image: url(https://i.pinimg.com/736x/5c/70/3f/5c703f7fce996a8825482bd07304cbed.jpg);
-}
-main section:nth-child(5) {
-  background-image: url(https://i.pinimg.com/736x/83/d7/13/83d7132bf58082201e95caeb97c75383.jpg);
+main #div3:hover {
+  rotate: 10deg;
 }/*# sourceMappingURL=style.css.map */

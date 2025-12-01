@@ -6,68 +6,81 @@
 
 html,
 body {
-    height: 100%;
-    width: 100%;
+    height: 100vh;
+    width: 100vw;
+    font-size: 2vw;
+}
+
+@mixin boxDesigne($bg_color, $gridvalue) {
+    background-color: $bg_color ;
+    border-radius: 20px;
+    grid-area: $gridvalue ;
+    background-size: cover;
+    background-position: center;
+
+
 }
 
 main {
     height: 100%;
     width: 100%;
-    background-color: white;
-    display: flex;
-    gap: 20px;
+    display: grid;
+    padding: 20px;
+    grid-template-columns: 40% 1fr 1fr 1fr;
+    grid-template-rows: 60% 40%;
+    gap: 10px;
+    grid-template-areas: "aside section section section"
+        "aside div1 div2 div3";
+
+    aside {
+        @include boxDesigne(aqua, aside);
+        background-image: url(https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Zmxvd2VyfGVufDB8fDB8fHww);
+
+
+    }
 
     section {
-        height: 100%;
-        flex-grow: 1;
-        background-color: cadetblue;
-        border-radius: 20px;
-        background-size: cover;
-        background-position: center;
-
-        h1 {
-            flex-grow: 1;
-            font-size: larger;
-            font-weight: 600;
-            font-family: Arial, Helvetica, sans-serif;
-            color: white;
-            text-align: center;
-            padding-top: 20px;
-        }
+        @include boxDesigne(blueviolet, section);
+        background-image: url(https://plus.unsplash.com/premium_photo-1676070096525-5d4718c4ffab?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI2fHx8ZW58MHx8fHx8);
 
     }
 
-    section:hover {
-        flex-grow: 2;
-        transition: all ease 0.7s;
-    }
-
-    section:hover h1 {
-        font-size: 45px;
-        letter-spacing: 2px;
-        transform: translateY(10px);
-    }
-
-
-    section:nth-child(1) {
-        background-image: url(https://i.pinimg.com/1200x/d8/8d/41/d88d4171b97b8eba2b1382a09deb7dc8.jpg);
+    #div1 {
+        @include boxDesigne(brown, div1);
+        background-image: url(https://plus.unsplash.com/premium_photo-1676068243733-df1880c2aef8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
 
     }
 
-    section:nth-child(2) {
-        background-image: url(https://i.pinimg.com/736x/52/cd/c9/52cdc990e3155e1a6e11979de0ec6fad.jpg);
+    #div2 {
+        @include boxDesigne(cadetblue, div2);
+        background-image: url(https://plus.unsplash.com/premium_photo-1676068244022-b48de5936d2d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDY4fHx8ZW58MHx8fHx8)
+
     }
 
-    section:nth-child(3) {
-        background-image: url(https://i.pinimg.com/1200x/3d/51/8f/3d518ffed69e4b1f385dc2de2b8f7c8e.jpg);
-    }
+    #div3 {
+        @include boxDesigne(chocolate, div3);
+        background-image: url(https://plus.unsplash.com/premium_photo-1676317554243-5fb1240de9e3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDc1fHx8ZW58MHx8fHx8);
 
-    section:nth-child(4) {
-        background-image: url(https://i.pinimg.com/736x/5c/70/3f/5c703f7fce996a8825482bd07304cbed.jpg);
     }
+    aside:hover{
+        rotate: 10deg;
 
-    section:nth-child(5) {
-        background-image: url(https://i.pinimg.com/736x/83/d7/13/83d7132bf58082201e95caeb97c75383.jpg)
     }
+     section:hover{
+        rotate: 10deg;
 
+    }
+     #div1:hover{
+        rotate: 10deg;
+
+    }
+     #div2:hover{
+        rotate: 10deg;
+
+    }
+     #div3:hover{
+        rotate: 10deg;
+
+    }
+    
 }
